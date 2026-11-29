@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Spring MVC Security Demo')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Spring MVC Security Demo</h1>
+<p class="ok" th:if="${param.logout}">Bạn đã đăng xuất.</p>
+
+<h3>Tài khoản thử</h3>
+<table>
+    <tr><th>Username</th><th>Password</th><th>Role</th><th>Ghi chú</th></tr>
+    <tr><td>user</td><td>user123</td><td>USER</td><td>chỉ thấy tài liệu của mình</td></tr>
+    <tr><td>manager</td><td>manager123</td><td>MANAGER</td><td>có cả quyền USER (role hierarchy)</td></tr>
+    <tr><td>admin</td><td>admin123</td><td>ADMIN</td><td>có cả quyền MANAGER và USER</td></tr>
+    <tr><td>bob</td><td>bob123</td><td>USER</td><td>bị vô hiệu hóa, không đăng nhập được</td></tr>
+</table>
+
+<h3>Thử nghiệm</h3>
+<ul>
+    <li>Nhập sai mật khẩu 3 lần: tài khoản bị khóa, admin mở khóa ở trang Admin.</li>
+    <li>Đăng nhập cùng một user trên 2 trình duyệt: session cũ bị đá ra (maximumSessions = 1).</li>
+    <li>Tick "Ghi nhớ đăng nhập", xóa cookie JSESSIONID: vẫn đăng nhập nhờ remember-me,
+        nhưng muốn đổi mật khẩu thì phải đăng nhập lại (fullyAuthenticated).</li>
+    <li>User mở <code>/documents/3</code> (của manager): bị 403 bởi <code>@PostAuthorize</code>.</li>
+    <li>REST API + JWT: xem README.md.</li>
+</ul>
+</body>
+</html>

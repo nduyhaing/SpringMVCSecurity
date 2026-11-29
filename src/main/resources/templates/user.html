@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Tài khoản')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Xin chào <span th:text="${username}"></span></h1>
+
+<table>
+    <tr><th>Authorities trong Authentication</th><td th:text="${authorities}"></td></tr>
+    <tr><th>Loại xác thực</th><td th:text="${authType}"></td></tr>
+    <tr><th>Đăng nhập bằng remember-me?</th><td th:text="${rememberMe} ? 'Có' : 'Không'"></td></tr>
+    <tr><th>Session ID (đổi sau khi login: chống session fixation)</th><td th:text="${sessionId}"></td></tr>
+</table>
+
+<h3>Kiểm tra quyền trong view (sec:authorize, có tính role hierarchy)</h3>
+<ul>
+    <li>hasRole('USER'): <b sec:authorize="hasRole('USER')">có</b></li>
+    <li>hasRole('MANAGER'): <b sec:authorize="hasRole('MANAGER')">có</b><span sec:authorize="!hasRole('MANAGER')">không</span></li>
+    <li>hasRole('ADMIN'): <b sec:authorize="hasRole('ADMIN')">có</b><span sec:authorize="!hasRole('ADMIN')">không</span></li>
+    <li>isRememberMe(): <span sec:authorize="isRememberMe()">có</span><span sec:authorize="!isRememberMe()">không</span></li>
+    <li>isFullyAuthenticated(): <span sec:authorize="isFullyAuthenticated()">có</span><span sec:authorize="!isFullyAuthenticated()">không</span></li>
+</ul>
+
+<p><a th:href="@{/user/password}">Đổi mật khẩu</a> (yêu cầu fullyAuthenticated)</p>
+<p>Thử vào trang không đủ quyền: <a th:href="@{/admin}">/admin</a>, <a th:href="@{/documents/4}">/documents/4</a></p>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Trang ADMIN</h1>
+
+<h3>Người dùng (bảng users)</h3>
+<table>
+    <tr><th>Username</th><th>Roles</th><th>Enabled</th><th>Bị khóa?</th><th></th></tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.USERNAME}"></td>
+        <td th:text="${u.ROLES}"></td>
+        <td th:text="${u.ENABLED}"></td>
+        <td th:text="${#sets.contains(blocked, #strings.toLowerCase(u.USERNAME))} ? 'KHÓA' : ''"></td>
+        <td>
+            <form class="inline" th:action="@{/admin/users/{u}/enabled(u=${u.USERNAME})}" method="post">
+                <input type="hidden" name="enabled" th:value="${!u.ENABLED}">
+                <button th:text="${u.ENABLED} ? 'Vô hiệu hóa' : 'Kích hoạt'"></button>
+            </form>
+            <form class="inline" th:if="${#sets.contains(blocked, #strings.toLowerCase(u.USERNAME))}"
+                  th:action="@{/admin/users/{u}/unlock(u=${u.USERNAME})}" method="post">
+                <button>Mở khóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h3>Session đang hoạt động (SessionRegistry)</h3>
+<table>
+    <tr><th>User</th><th>Session ID</th><th>Request cuối</th><th></th></tr>
+    <tr th:each="s : ${sessions}">
+        <td th:text="${s.username}"></td>
+        <td th:text="${s.sessionId}"></td>
+        <td th:text="${#dates.format(s.lastRequest, 'HH:mm:ss')}"></td>
+        <td>
+            <form class="inline" th:action="@{/admin/sessions/expire}" method="post">
+                <input type="hidden" name="sessionId" th:value="${s.sessionId}">
+                <button>Đá ra</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

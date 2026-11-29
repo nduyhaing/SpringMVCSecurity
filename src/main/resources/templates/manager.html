@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Manager')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Trang MANAGER</h1>
+<p class="note">Số liệu lấy từ method có <code>@RolesAllowed("MANAGER")</code>. ADMIN cũng vào được nhờ role hierarchy.</p>
+<table>
+    <tr><th>Owner</th><th>Số tài liệu</th></tr>
+    <tr th:each="e : ${stats}"><td th:text="${e.key}"></td><td th:text="${e.value}"></td></tr>
+</table>
+</body>
+</html>

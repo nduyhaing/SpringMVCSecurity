@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Tài liệu')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Tài liệu</h1>
+<p class="note">Danh sách đã được <code>@PostFilter</code> lọc: USER chỉ thấy tài liệu của mình, MANAGER/ADMIN thấy hết.</p>
+
+<table>
+    <tr><th>ID</th><th>Tiêu đề</th><th>Owner</th><th></th></tr>
+    <tr th:each="d : ${documents}">
+        <td th:text="${d.id}"></td>
+        <td><a th:href="@{/documents/{id}(id=${d.id})}" th:text="${d.title}"></a></td>
+        <td th:text="${d.owner}"></td>
+        <td>
+            <!-- Nút xóa chỉ hiện với ADMIN; service vẫn chặn bằng @Secured nếu ai đó gửi request thẳng -->
+            <form sec:authorize="hasRole('ADMIN')" class="inline" th:action="@{/documents/{id}/delete(id=${d.id})}" method="post">
+                <button>Xóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h3>Tạo tài liệu mới</h3>
+<form th:action="@{/documents}" method="post">
+    <input type="text" name="title" placeholder="Tiêu đề" required>
+    <button>Tạo</button>
+</form>
+</body>
+</html>
